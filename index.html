@@ -13,22 +13,18 @@
 </head>
 <body>
     <div class="iportfolio-layout">
-        <aside id="header" class="header">
+        <header id="header" class="header dark-background">
             <div class="profile-img">
-                <img src="wwwroot/profile-avatar.svg" alt="Jerosamie Bermudez" />
+                <img src="wwwroot/images/resume-image-1-1.jpeg" alt="Profile picture of Jerosamie Bermudez" class="img-fluid rounded-circle" />
             </div>
-            <div class="logo">
+
+            <a href="#hero" class="logo">
                 <h1>Jerosamie Bermudez</h1>
-                <p class="sidebar-role">Software Engineer</p>
-            </div>
+            </a>
 
-            <div class="social-links">
-                <a href="mailto:jtb1897@gmail.com">jtb1897@gmail.com</a>
-                <a href="tel:09993018761">09993018761</a>
-                <a href="#contact">Angeles City, Pampanga</a>
-            </div>
+            <p class="sidebar-role">Software Engineer</p>
 
-            <nav class="navmenu" aria-label="Main navigation">
+            <nav id="navmenu" class="navmenu" aria-label="Primary">
                 <ul>
                     <li><a href="#hero">Home</a></li>
                     <li><a href="#about">About</a></li>
@@ -39,7 +35,7 @@
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
-        </aside>
+        </header>
 
         <main id="main" class="main">
             <section id="hero" class="hero section dark-background" style="--hero-image: url('wwwroot/images/hero-home.jpg');">
@@ -59,6 +55,7 @@
                     <h2>About</h2>
                     <p>Strong expertise in C#, ASP.NET Core, MVC, SQL Server, API development, and automation testing. Experienced in AWS monitoring, database optimization, and delivering scalable client-driven solutions.</p>
                 </div>
+
                 <div class="container about-grid">
                     <article class="info-card"><span>Experience</span><strong>7+ Years</strong></article>
                     <article class="info-card"><span>Phone</span><strong>09993018761</strong></article>
@@ -69,57 +66,70 @@
                 </div>
             </section>
 
-            <section id="skills" class="section light-background">
+            <section id="skills" class="skills section light-background">
                 <div class="container section-title">
                     <h2>Skills</h2>
+                    <p>Core technologies used in production systems.</p>
                 </div>
+
                 <div class="container skills-content">
-                    <article class="skill-progress-card"><div class="skill"><span>C#</span><span>95%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:95%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>ASP.NET Core / MVC</span><span>92%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:92%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>SQL Server / PL-SQL / MySQL</span><span>90%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:90%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>Web API / Swagger / Postman</span><span>88%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:88%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>Selenium / xUnit / NUnit</span><span>84%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:84%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>AWS Monitoring / IIS Deployment</span><span>82%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:82%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>JavaScript / Bootstrap / jQuery</span><span>86%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:86%"></div></div></article>
-                    <article class="skill-progress-card"><div class="skill"><span>Angular</span><span>75%</span></div><div class="progress-bar-wrap"><div class="progress-bar" style="width:75%"></div></div></article>
+                    <div class="skill-progress-card"><span class="skill"><span>C#</span> <i class="val">95%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="C#" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:95%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>ASP.NET Core / MVC</span> <i class="val">92%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="ASP.NET Core / MVC" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:92%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>SQL Server / PL-SQL / MySQL</span> <i class="val">90%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="SQL Server / PL-SQL / MySQL" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:90%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>Web API / Swagger / Postman</span> <i class="val">88%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="Web API / Swagger / Postman" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:88%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>Selenium / xUnit / NUnit</span> <i class="val">84%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="Selenium / xUnit / NUnit" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:84%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>AWS Monitoring / IIS Deployment</span> <i class="val">82%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="AWS Monitoring / IIS Deployment" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:82%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>JavaScript / Bootstrap / jQuery</span> <i class="val">86%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="JavaScript / Bootstrap / jQuery" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:86%"></div></div></div>
+                    <div class="skill-progress-card"><span class="skill"><span>Angular</span> <i class="val">75%</i></span><div class="progress-bar-wrap" role="progressbar" aria-label="Angular" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:75%"></div></div></div>
                 </div>
             </section>
 
-            <section id="resume" class="section">
+            <section id="resume" class="resume section">
                 <div class="container section-title">
                     <h2>Resume</h2>
+                    <p>Professional timeline and education background.</p>
                 </div>
+
                 <div class="container resume-grid">
                     <div>
                         <h3 class="resume-title">Education</h3>
-                        <article class="resume-item"><h4>Quezon City Polytechnic University</h4><h5>2017</h5><p>Bachelor of Science in Information Technology</p></article>
-                        <article class="resume-item"><h4>Amparo High School</h4><h5>2013</h5><p>Secondary</p></article>
+                        <div class="resume-item"><h4>Quezon City Polytechnic University</h4><h5>2017</h5><p>Bachelor of Science in Information Technology</p></div>
+                        <div class="resume-item"><h4>Amparo High School</h4><h5>2013</h5><p>Secondary</p></div>
                     </div>
+
                     <div>
-                        <h3 class="resume-title">Recent Experience</h3>
-                        <article class="resume-item"><h4>MVP Asia Pacific Inc.</h4><h5>2024 - Present</h5><ul><li>Monitor and manage AWS alarms and production environments.</li><li>Resolve system issues and implement fixes using C# and ASP.NET.</li><li>Maintain and enhance Selenium-based automation testing scripts.</li></ul></article>
-                        <article class="resume-item"><h4>YML Group Outsource Manila Inc.</h4><h5>2023 - 2024</h5><ul><li>Developed features using ASP.NET MVC, JavaScript, Ajax, CSS, and Bootstrap.</li><li>Designed and optimized stored procedures in MS SQL.</li><li>Built automation testing tools using Selenium.</li></ul></article>
-                        <article class="resume-item"><h4>Metrobank Philippines</h4><h5>2022 - 2023</h5><ul><li>Developed backend services using C#.</li><li>Created PL/SQL stored procedures and optimized database queries.</li><li>Built REST APIs using ASP.NET Core Web API.</li></ul></article>
+                        <h3 class="resume-title">Professional Experience</h3>
+                        <div class="resume-item"><h4>MVP Asia Pacific Inc.</h4><h5>2024 - Present</h5><ul><li>Monitor and manage AWS alarms and production environments.</li><li>Resolve system issues and implement fixes using C# and ASP.NET.</li><li>Maintain and enhance Selenium-based automation testing scripts.</li><li>Collaborate on production troubleshooting and scripting updates.</li></ul></div>
+                        <div class="resume-item"><h4>YML Group Outsource Manila Inc.</h4><h5>2023 - 2024</h5><ul><li>Developed application features using ASP.NET MVC, JavaScript, Ajax, CSS, and Bootstrap.</li><li>Designed and optimized stored procedures in MS SQL.</li><li>Developed analytics dashboards using Pyramid and Bold BI.</li><li>Built automation testing tools using Selenium.</li></ul></div>
+                        <div class="resume-item"><h4>Metrobank Philippines</h4><h5>2022 - 2023</h5><ul><li>Developed backend services using C#.</li><li>Created PL/SQL stored procedures and optimized database queries.</li><li>Built REST APIs using ASP.NET Core Web API.</li><li>Implemented a Kafka-based email blast system.</li></ul></div>
+                        <div class="resume-item"><h4>Wesupport Inc.</h4><h5>June 2021 - December 2021</h5><ul><li>Developed SQL stored procedures, functions, and triggers.</li><li>Built application features using ASP.NET C#, JavaScript, Ajax, and CSS.</li><li>Provided production debugging and client support.</li></ul></div>
+                        <div class="resume-item"><h4>Thurston Software Solutions Inc.</h4><h5>December 2020 - June 2021</h5><ul><li>Developed and enhanced application features using C#.</li><li>Configured SSRS for automated PDF reporting.</li><li>Deployed systems to UAT and Pre-UAT using IIS.</li><li>Created stored procedures, triggers, and indexes in MS SQL.</li></ul></div>
+                        <div class="resume-item"><h4>Moylan's Insurance Inc.</h4><h5>2019 - 2020</h5><ul><li>Designed user interfaces using DevExpress.</li><li>Developed backend features with VB.NET.</li><li>Created stored procedures and database triggers.</li></ul></div>
+                        <div class="resume-item"><h4>Geodata Solution Inc.</h4><h5>2017 - 2019</h5><ul><li>Developed and maintained VB.NET applications.</li><li>Generated Crystal Reports for property tax assessment.</li><li>Created and optimized MS SQL stored procedures and triggers.</li></ul></div>
                     </div>
                 </div>
             </section>
 
-            <section id="portfolio" class="section light-background">
+            <section id="portfolio" class="portfolio section light-background">
                 <div class="container section-title">
                     <h2>Portfolio</h2>
+                    <p>Representative project areas based on delivered enterprise solutions.</p>
                 </div>
+
                 <div class="container portfolio-grid">
-                    <article class="portfolio-item"><span class="project-type">Banking</span><h3>Enterprise Banking Services</h3><p>Built backend services, SQL optimizations, and API integrations for banking workflows.</p></article>
-                    <article class="portfolio-item"><span class="project-type">Insurance</span><h3>Insurance Platform Enhancements</h3><p>Delivered UI and backend feature development with production-grade support.</p></article>
-                    <article class="portfolio-item"><span class="project-type">Property Tax</span><h3>Property Tax Reporting</h3><p>Maintained VB.NET systems and generated Crystal Reports for assessment operations.</p></article>
-                    <article class="portfolio-item"><span class="project-type">Tourism</span><h3>Tourism and Analytics Solutions</h3><p>Developed dashboards and client-driven features for data visibility and operations.</p></article>
+                    <article class="portfolio-item"><p class="project-type">Banking</p><h3>Enterprise Banking Services</h3><p>Built backend services, SQL optimizations, and API integrations for banking workflows.</p></article>
+                    <article class="portfolio-item"><p class="project-type">Insurance</p><h3>Insurance Platform Enhancements</h3><p>Delivered UI and backend feature development with production-grade support.</p></article>
+                    <article class="portfolio-item"><p class="project-type">Property Tax</p><h3>Property Tax Reporting</h3><p>Maintained VB.NET systems and generated Crystal Reports for assessment operations.</p></article>
+                    <article class="portfolio-item"><p class="project-type">Tourism</p><h3>Tourism and Analytics Solutions</h3><p>Developed dashboards and client-driven features for data visibility and operations.</p></article>
                 </div>
             </section>
 
-            <section id="services" class="section">
+            <section id="services" class="services section">
                 <div class="container section-title">
                     <h2>Services</h2>
+                    <p>How I contribute across product delivery and production support.</p>
                 </div>
+
                 <div class="container service-grid">
                     <article class="service-item"><h3>Web Application Development</h3><p>ASP.NET MVC and ASP.NET Core development for enterprise-grade systems.</p></article>
                     <article class="service-item"><h3>Monitoring and Production Support</h3><p>AWS alarm monitoring, issue resolution, and production troubleshooting.</p></article>
@@ -127,10 +137,12 @@
                 </div>
             </section>
 
-            <section id="contact" class="section light-background">
+            <section id="contact" class="contact section light-background">
                 <div class="container section-title">
                     <h2>Contact</h2>
+                    <p>Get in touch for software engineering roles and project collaborations.</p>
                 </div>
+
                 <div class="container contact-grid">
                     <article class="contact-item"><h3>Email</h3><a href="mailto:jtb1897@gmail.com">jtb1897@gmail.com</a></article>
                     <article class="contact-item"><h3>Phone</h3><a href="tel:09993018761">09993018761</a></article>
