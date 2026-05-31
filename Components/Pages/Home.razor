@@ -1,0 +1,143 @@
+﻿@page "/"
+
+<PageTitle>Jerosamie Bermudez | Portfolio</PageTitle>
+
+<div class="iportfolio-layout">
+	<PortfolioSidebar Name="Jerosamie Bermudez" Role="Software Engineer" Email="jtb1897@gmail.com" Phone="09993018761" />
+
+	<main id="main" class="main">
+		<HeroSection
+			Name="Jerosamie Bermudez"
+			Role="Software Engineer and Full-Stack Developer"
+			Summary="Software Engineer with 7+ years of experience developing and supporting enterprise applications in banking, insurance, property tax, and tourism domains."
+			ImagePath="/images/hero-home.jpg" />
+
+		<AboutSection Lead="Strong expertise in C#, ASP.NET Core, MVC, SQL Server, API development, and automation testing. Experienced in AWS monitoring, database optimization, and delivering scalable client-driven solutions." Facts="@AboutFacts" />
+
+		<SkillsSection Skills="@Skills" />
+
+		<ResumeSection Education="@Education" Experience="@Experience" />
+
+		<PortfolioSection Projects="@Projects" />
+
+		<ServicesSection Services="@Services" />
+
+		<ContactSection Contacts="@Contacts" />
+	</main>
+</div>
+
+@code {
+	private readonly List<ContactItem> AboutFacts =
+	[
+		new("Experience", "7+ Years", "#"),
+		new("Phone", "09993018761", "tel:09993018761"),
+		new("Email", "jtb1897@gmail.com", "mailto:jtb1897@gmail.com"),
+		new("Location", "Angeles City, Pampanga", "#"),
+		new("Primary Stack", "C#, ASP.NET Core, SQL", "#"),
+		new("Degree", "BS in Information Technology", "#")
+	];
+
+	private readonly List<SkillItem> Skills =
+	[
+		new("C#", 95),
+		new("ASP.NET Core / MVC", 92),
+		new("SQL Server / PL-SQL / MySQL", 90),
+		new("Web API / Swagger / Postman", 88),
+		new("Selenium / xUnit / NUnit", 84),
+		new("AWS Monitoring / IIS Deployment", 82),
+		new("JavaScript / Bootstrap / jQuery", 86),
+		new("Angular", 75)
+	];
+
+	private readonly List<EducationItem> Education =
+	[
+		new("Quezon City Polytechnic University", "2017", "Bachelor of Science in Information Technology"),
+		new("Amparo High School", "2013", "Secondary")
+	];
+
+	private readonly List<ExperienceItem> Experience =
+	[
+		new(
+			"MVP Asia Pacific Inc.",
+			"2024 - Present",
+			[
+				"Monitor and manage AWS alarms and production environments.",
+				"Resolve system issues and implement fixes using C# and ASP.NET.",
+				"Maintain and enhance Selenium-based automation testing scripts.",
+				"Collaborate on production troubleshooting and scripting updates."
+			]),
+		new(
+			"YML Group Outsource Manila Inc.",
+			"2023 - 2024",
+			[
+				"Developed application features using ASP.NET MVC, JavaScript, Ajax, CSS, and Bootstrap.",
+				"Designed and optimized stored procedures in MS SQL.",
+				"Developed analytics dashboards using Pyramid and Bold BI.",
+				"Built automation testing tools using Selenium."
+			]),
+		new(
+			"Metrobank Philippines",
+			"2022 - 2023",
+			[
+				"Developed backend services using C#.",
+				"Created PL/SQL stored procedures and optimized database queries.",
+				"Built REST APIs using ASP.NET Core Web API.",
+				"Implemented a Kafka-based email blast system."
+			]),
+		new(
+			"Wesupport Inc.",
+			"June 2021 - December 2021",
+			[
+				"Developed SQL stored procedures, functions, and triggers.",
+				"Built application features using ASP.NET C#, JavaScript, Ajax, and CSS.",
+				"Provided production debugging and client support."
+			]),
+		new(
+			"Thurston Software Solutions Inc.",
+			"December 2020 - June 2021",
+			[
+				"Developed and enhanced application features using C#.",
+				"Configured SSRS for automated PDF reporting.",
+				"Deployed systems to UAT and Pre-UAT using IIS.",
+				"Created stored procedures, triggers, and indexes in MS SQL."
+			]),
+		new(
+			"Moylan's Insurance Inc.",
+			"2019 - 2020",
+			[
+				"Designed user interfaces using DevExpress.",
+				"Developed backend features with VB.NET.",
+				"Created stored procedures and database triggers."
+			]),
+		new(
+			"Geodata Solution Inc.",
+			"2017 - 2019",
+			[
+				"Developed and maintained VB.NET applications.",
+				"Generated Crystal Reports for property tax assessment.",
+				"Created and optimized MS SQL stored procedures and triggers."
+			])
+	];
+
+	private readonly List<ProjectItem> Projects =
+	[
+		new("Enterprise Banking Services", "Banking", "Built backend services, SQL optimizations, and API integrations for banking workflows."),
+		new("Insurance Platform Enhancements", "Insurance", "Delivered UI and backend feature development with production-grade support."),
+		new("Property Tax Reporting", "Property Tax", "Maintained VB.NET systems and generated Crystal Reports for assessment operations."),
+		new("Tourism and Analytics Solutions", "Tourism", "Developed dashboards and client-driven features for data visibility and operations.")
+	];
+
+	private readonly List<ServiceItem> Services =
+	[
+		new("Web Application Development", "ASP.NET MVC and ASP.NET Core development for enterprise-grade systems."),
+		new("Monitoring and Production Support", "AWS alarm monitoring, issue resolution, and production troubleshooting."),
+		new("Database and API Engineering", "Stored procedure optimization, REST API development, and integration support.")
+	];
+
+	private readonly List<ContactItem> Contacts =
+	[
+		new("Email", "jtb1897@gmail.com", "mailto:jtb1897@gmail.com"),
+		new("Phone", "09993018761", "tel:09993018761"),
+		new("Location", "Angeles City, Pampanga", "#")
+	];
+}

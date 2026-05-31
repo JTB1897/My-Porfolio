@@ -1,0 +1,20 @@
+<section id="contact" class="contact section light-background">
+    <div class="container section-title">
+        <h2>Contact</h2>
+        <p>Get in touch for software engineering roles and project collaborations.</p>
+    </div>
+
+    <div class="container contact-grid">
+        @foreach (var item in Contacts)
+        {
+            <article class="contact-item">
+                <h3>@item.Label</h3>
+                <a href="@item.Link">@item.Value</a>
+            </article>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ContactItem> Contacts { get; set; } = [];
+}

@@ -1,0 +1,42 @@
+<section id="resume" class="resume section">
+    <div class="container section-title">
+        <h2>Resume</h2>
+        <p>Professional timeline and education background.</p>
+    </div>
+
+    <div class="container resume-grid">
+        <div>
+            <h3 class="resume-title">Education</h3>
+            @foreach (var item in Education)
+            {
+                <div class="resume-item">
+                    <h4>@item.School</h4>
+                    <h5>@item.Year</h5>
+                    <p>@item.Details</p>
+                </div>
+            }
+        </div>
+
+        <div>
+            <h3 class="resume-title">Professional Experience</h3>
+            @foreach (var item in Experience)
+            {
+                <div class="resume-item">
+                    <h4>@item.Company</h4>
+                    <h5>@item.Period</h5>
+                    <ul>
+                        @foreach (var bullet in item.Responsibilities)
+                        {
+                            <li>@bullet</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<EducationItem> Education { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<ExperienceItem> Experience { get; set; } = [];
+}

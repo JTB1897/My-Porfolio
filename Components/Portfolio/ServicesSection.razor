@@ -1,0 +1,20 @@
+<section id="services" class="services section">
+    <div class="container section-title">
+        <h2>Services</h2>
+        <p>How I contribute across product delivery and production support.</p>
+    </div>
+
+    <div class="container service-grid">
+        @foreach (var service in Services)
+        {
+            <article class="service-item">
+                <h3>@service.Title</h3>
+                <p>@service.Description</p>
+            </article>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ServiceItem> Services { get; set; } = [];
+}

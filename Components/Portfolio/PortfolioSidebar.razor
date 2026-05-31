@@ -1,0 +1,30 @@
+<header id="header" class="header dark-background">
+    <div class="profile-img">
+        <img src="/images/resume-image-1-1.jpeg" alt="Profile picture of Jerosamie Bermudez" class="img-fluid rounded-circle" />
+    </div>
+
+    <a href="#hero" class="logo">
+        <h1>@Name</h1>
+    </a>
+
+    <p class="sidebar-role">@Role</p>
+
+    <nav id="navmenu" class="navmenu" aria-label="Primary">
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+@code {
+    [Parameter, EditorRequired] public string Name { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Role { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Email { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Phone { get; set; } = string.Empty;
+}

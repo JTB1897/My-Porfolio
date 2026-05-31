@@ -1,0 +1,22 @@
+<section id="skills" class="skills section light-background">
+    <div class="container section-title">
+        <h2>Skills</h2>
+        <p>Core technologies used in production systems.</p>
+    </div>
+
+    <div class="container skills-content">
+        @foreach (var skill in Skills)
+        {
+            <div class="skill-progress-card">
+                <span class="skill"><span>@skill.Name</span> <i class="val">@skill.Level%</i></span>
+                <div class="progress-bar-wrap" role="progressbar" aria-label="@skill.Name" aria-valuenow="@skill.Level" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width:@($"{skill.Level}%")"></div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<SkillItem> Skills { get; set; } = [];
+}
