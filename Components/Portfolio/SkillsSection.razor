@@ -1,22 +1,26 @@
 <section id="skills" class="skills section light-background">
     <div class="container section-title">
-        <h2>Skills</h2>
-        <p>Core technologies used in production systems.</p>
+        <p class="section-eyebrow">Technical skills</p>
+        <h2>Infrastructure and engineering capabilities</h2>
+        <p>Hands-on tools and practices used across production systems, cloud operations, delivery, data platforms, and quality automation.</p>
     </div>
 
     <div class="container skills-content">
-        @foreach (var skill in Skills)
+        @foreach (var category in Categories)
         {
-            <div class="skill-progress-card">
-                <span class="skill"><span>@skill.Name</span> <i class="val">@skill.Level%</i></span>
-                <div class="progress-bar-wrap" role="progressbar" aria-label="@skill.Name" aria-valuenow="@skill.Level" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar" style="width:@($"{skill.Level}%")"></div>
+            <article class="skill-category">
+                <h3>@category.Name</h3>
+                <div class="skill-tags">
+                    @foreach (var skill in category.Skills)
+                    {
+                        <span>@skill</span>
+                    }
                 </div>
-            </div>
+            </article>
         }
     </div>
 </section>
 
 @code {
-    [Parameter, EditorRequired] public IReadOnlyList<SkillItem> Skills { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<SkillCategory> Categories { get; set; } = [];
 }

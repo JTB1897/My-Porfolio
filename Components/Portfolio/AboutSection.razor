@@ -1,21 +1,28 @@
 <section id="about" class="about section">
     <div class="container section-title">
-        <h2>About</h2>
+        <p class="section-eyebrow">Professional summary</p>
+        <h2>Building and operating the application layer</h2>
         <p>@Lead</p>
     </div>
 
-    <div class="container about-grid">
-        @foreach (var fact in Facts)
+    <div class="container summary-grid">
+        @foreach (var area in Areas)
         {
-            <article class="info-card">
-                <span>@fact.Label</span>
-                <strong>@fact.Value</strong>
+            <article class="summary-card">
+                <span>@area.Title</span>
+                <p>@area.Description</p>
             </article>
         }
+    </div>
+
+    <div class="container scope-statement">
+        <strong>Where I add the most value</strong>
+        <p>@ScopeStatement</p>
     </div>
 </section>
 
 @code {
     [Parameter, EditorRequired] public string Lead { get; set; } = string.Empty;
-    [Parameter, EditorRequired] public IReadOnlyList<ContactItem> Facts { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<SummaryArea> Areas { get; set; } = [];
+    [Parameter, EditorRequired] public string ScopeStatement { get; set; } = string.Empty;
 }

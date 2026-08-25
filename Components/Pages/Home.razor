@@ -1,24 +1,27 @@
 ﻿@page "/"
 
-<PageTitle>Jerosamie Bermudez | Portfolio</PageTitle>
+<PageTitle>Jerosamie Bermudez | IT Infrastructure Portfolio</PageTitle>
 
 <div class="iportfolio-layout">
-	<PortfolioSidebar Name="Jerosamie Bermudez" Role="Software Engineer" Email="jtb1897@gmail.com" Phone="09993018761" />
+	<PortfolioSidebar Name="Jerosamie Bermudez" Role="IT Infrastructure &amp; Software Engineering" Email="bermudezjerosamie18@gmail.com" Phone="09993018761" />
 
 	<main id="main" class="main">
 		<HeroSection
 			Name="Jerosamie Bermudez"
-			Role="Software Engineer and Full-Stack Developer"
-			Summary="Software Engineer with 7+ years of experience developing and supporting enterprise applications in banking, insurance, property tax, and tourism domains."
+			Role="IT Infrastructure-Related Work Portfolio"
+			Summary="More than eight years of software engineering experience applied to cloud operations, application hosting, deployment, monitoring, databases, automation, and production support."
 			ImagePath="/images/hero-home.jpg" />
 
-		<AboutSection Lead="Strong expertise in C#, ASP.NET Core, MVC, SQL Server, API development, and automation testing. Experienced in AWS monitoring, database optimization, and delivering scalable client-driven solutions." Facts="@AboutFacts" />
+		<AboutSection
+			Lead="I build and operate the application and cloud layer of IT environments, combining engineering delivery with hands-on production support, release validation, performance tuning, automation, and operational documentation."
+			Areas="@SummaryAreas"
+			ScopeStatement="My primary background is software engineering and application-focused infrastructure. I can lead or contribute to cloud application hosting, DevOps practices, databases, monitoring, automation, and production operations. For deep enterprise networking, identity architecture, endpoint fleet management, or specialized cybersecurity design, I partner with domain specialists and integrate their requirements into the overall solution." />
 
-		<SkillsSection Skills="@Skills" />
-
-		<ResumeSection Education="@Education" Experience="@Experience" />
+		<SkillsSection Categories="@SkillCategories" />
 
 		<PortfolioSection Projects="@Projects" />
+
+		<ResumeSection Highlights="@ExperienceHighlights" />
 
 		<ServicesSection Services="@Services" />
 
@@ -27,117 +30,89 @@
 </div>
 
 @code {
-	private readonly List<ContactItem> AboutFacts =
+	private readonly List<SummaryArea> SummaryAreas =
 	[
-		new("Experience", "7+ Years", "#"),
-		new("Phone", "09993018761", "tel:09993018761"),
-		new("Email", "jtb1897@gmail.com", "mailto:jtb1897@gmail.com"),
-		new("Location", "Angeles City, Pampanga", "#"),
-		new("Primary Stack", "C#, ASP.NET Core, SQL", "#"),
-		new("Degree", "BS in Information Technology", "#")
+		new("Build", "Application services, APIs, databases, and hosting environments."),
+		new("Operate", "Monitoring, issue diagnosis, production support, and release validation."),
+		new("Improve", "Automation, performance tuning, repeatable delivery, and documentation.")
 	];
 
-	private readonly List<SkillItem> Skills =
+	private readonly List<SkillCategory> SkillCategories =
 	[
-		new("C#", 95),
-		new("ASP.NET Core / MVC", 92),
-		new("SQL Server / PL-SQL / MySQL", 90),
-		new("Web API / Swagger / Postman", 88),
-		new("Selenium / xUnit / NUnit", 84),
-		new("AWS Monitoring / IIS Deployment", 82),
-		new("JavaScript / Bootstrap / jQuery", 86),
-		new("Angular", 75)
-	];
-
-	private readonly List<EducationItem> Education =
-	[
-		new("Quezon City Polytechnic University", "2017", "Bachelor of Science in Information Technology"),
-		new("Amparo High School", "2013", "Secondary")
-	];
-
-	private readonly List<ExperienceItem> Experience =
-	[
-		new(
-			"MVP Asia Pacific Inc.",
-			"2024 - Present",
-			[
-				"Monitor and manage AWS alarms and production environments.",
-				"Resolve system issues and implement fixes using C# and ASP.NET.",
-				"Maintain and enhance Selenium-based automation testing scripts.",
-				"Collaborate on production troubleshooting and scripting updates."
-			]),
-		new(
-			"YML Group Outsource Manila Inc.",
-			"2023 - 2024",
-			[
-				"Developed application features using ASP.NET MVC, JavaScript, Ajax, CSS, and Bootstrap.",
-				"Designed and optimized stored procedures in MS SQL.",
-				"Developed analytics dashboards using Pyramid and Bold BI.",
-				"Built automation testing tools using Selenium."
-			]),
-		new(
-			"Metrobank Philippines",
-			"2022 - 2023",
-			[
-				"Developed backend services using C#.",
-				"Created PL/SQL stored procedures and optimized database queries.",
-				"Built REST APIs using ASP.NET Core Web API.",
-				"Implemented a Kafka-based email blast system."
-			]),
-		new(
-			"Wesupport Inc.",
-			"June 2021 - December 2021",
-			[
-				"Developed SQL stored procedures, functions, and triggers.",
-				"Built application features using ASP.NET C#, JavaScript, Ajax, and CSS.",
-				"Provided production debugging and client support."
-			]),
-		new(
-			"Thurston Software Solutions Inc.",
-			"December 2020 - June 2021",
-			[
-				"Developed and enhanced application features using C#.",
-				"Configured SSRS for automated PDF reporting.",
-				"Deployed systems to UAT and Pre-UAT using IIS.",
-				"Created stored procedures, triggers, and indexes in MS SQL."
-			]),
-		new(
-			"Moylan's Insurance Inc.",
-			"2019 - 2020",
-			[
-				"Designed user interfaces using DevExpress.",
-				"Developed backend features with VB.NET.",
-				"Created stored procedures and database triggers."
-			]),
-		new(
-			"Geodata Solution Inc.",
-			"2017 - 2019",
-			[
-				"Developed and maintained VB.NET applications.",
-				"Generated Crystal Reports for property tax assessment.",
-				"Created and optimized MS SQL stored procedures and triggers."
-			])
+		new("Cloud & Operations", ["AWS alarm monitoring", "Production environment support", "Azure-focused migration planning"]),
+		new("Hosting & Delivery", ["IIS deployments", "UAT and Pre-UAT releases", "Git coordination", "Deployment coordination"]),
+		new("Reliability", ["Troubleshooting", "Monitoring concepts", "Incident-oriented investigation", "Production fixes"]),
+		new("Data Platforms", ["Microsoft SQL Server", "MySQL", "PL/SQL", "Stored procedures", "Triggers", "Indexes", "Database optimization"]),
+		new("Application Services", ["C#", ".NET", "ASP.NET Core", "ASP.NET MVC", "Web API", "REST services", "Kafka integration"]),
+		new("Automation & Quality", ["Selenium", "xUnit", "NUnit", "Testing utilities", "Repeatable validation"])
 	];
 
 	private readonly List<ProjectItem> Projects =
 	[
-		new("Enterprise Banking Services", "Banking", "Built backend services, SQL optimizations, and API integrations for banking workflows."),
-		new("Insurance Platform Enhancements", "Insurance", "Delivered UI and backend feature development with production-grade support."),
-		new("Property Tax Reporting", "Property Tax", "Maintained VB.NET systems and generated Crystal Reports for assessment operations."),
-		new("Tourism and Analytics Solutions", "Tourism", "Developed dashboards and client-driven features for data visibility and operations.")
+		new(
+			"Cloud Data Migration Planning & Validation",
+			"January 2026",
+			"Planned an enterprise application migration from a legacy cloud-hosting model to a modern virtual-machine-scale environment.",
+			"Multiple application services required a structured approach for moving table and blob data while protecting production availability.",
+			[
+				"Prepared a migration strategy using Azure Data Factory concepts.",
+				"Documented service dependencies, migration options, constraints, and validation points.",
+				"Analyzed concurrency behavior and identified risks and rollback considerations.",
+				"Used certificate-environment testing findings to inform production planning."
+			],
+			["Executive summary and pipeline architecture", "Per-service data assessment", "Migration option comparison and risk register", "Monitoring checkpoints and decision blockers"],
+			["Azure Data Factory", "Azure Table Storage", "Azure Blob Storage", "Parallel copy planning", "Environment comparison", "Cutover risk analysis"]),
+		new(
+			"Agentic Engineering for Development & Operations",
+			"August 2026",
+			"Presented practical ways AI-assisted engineering can support development, technical support, operations, and knowledge sharing.",
+			"The work translated emerging agent capabilities into governed workflows across the software delivery and support lifecycle.",
+			[
+				"Presented workflows for code discovery, implementation, test generation, and pull request preparation.",
+				"Covered ticket triage, root-cause assistance, incident summaries, and alert analysis.",
+				"Demonstrated runbook assistance, status reporting, and documentation retrieval.",
+				"Emphasized human approval before production fixes and operational actions."
+			],
+			["Technical team presentation", "Development and operations workflow examples", "Human-in-the-loop governance guidance", "Documentation ownership and review principles"],
+			["GitHub Copilot CLI", "Cloud coding tools", "Azure DevOps integrations", "APIs", "Repositories", "Portable skills and connectors"]),
+		new(
+			"Engineering Work-Tracking Process Map",
+			"August 2026",
+			"Created an end-to-end process map connecting work intake, planning, implementation, review, testing, deployment, monitoring, and closure.",
+			"The process improves traceability from request through production instead of relying on disconnected conversations and documents.",
+			[
+				"Mapped intake, analysis, prioritization, and development readiness.",
+				"Connected implementation with pull request review and testing evidence.",
+				"Defined release preparation, production deployment, and validation activities.",
+				"Included documentation, metrics, monitoring, and formal closure."
+			],
+			["Controlled change workflow", "Requirements and approval traceability", "Deployment and monitoring checkpoints", "Final documentation and closure model"],
+			["Application deployments", "Environment changes", "Migration initiatives", "Operational improvements", "Service-support work"])
+	];
+
+	private readonly List<ExperienceHighlight> ExperienceHighlights =
+	[
+		new("Production Cloud Monitoring", ["Monitored AWS alarms and production environments.", "Supported troubleshooting and application fixes."]),
+		new("Application Hosting", ["Deployed UAT and Pre-UAT systems through IIS.", "Supported application releases and environment validation."]),
+		new("API & Integration Services", ["Built C#/.NET backend services and REST APIs.", "Built a Kafka-based email-processing solution."]),
+		new("Database Engineering", ["Created stored procedures, triggers, functions, and indexes.", "Optimized SQL queries across production applications."]),
+		new("Quality Automation", ["Built and maintained Selenium automation scripts and testing tools.", "Supported regression and operational support workflows."]),
+		new("Operational Dashboards", ["Developed analytics dashboards using Pyramid and Bold BI.", "Improved operational visibility and reporting."])
 	];
 
 	private readonly List<ServiceItem> Services =
 	[
-		new("Web Application Development", "ASP.NET MVC and ASP.NET Core development for enterprise-grade systems."),
-		new("Monitoring and Production Support", "AWS alarm monitoring, issue resolution, and production troubleshooting."),
-		new("Database and API Engineering", "Stored procedure optimization, REST API development, and integration support.")
+		new("Hosting Foundation", "Define and document the application and cloud hosting foundation."),
+		new("Repeatable Delivery", "Set up deployment and environment-management practices that teams can operate consistently."),
+		new("Application Services", "Build and support APIs, databases, business applications, and service integrations."),
+		new("Reliable Operations", "Establish monitoring, troubleshooting, validation, and production-support workflows."),
+		new("Operational Automation", "Automate testing, releases, operational checks, and reporting."),
+		new("Technical Documentation", "Create process maps, runbooks, change records, and durable operational guidance.")
 	];
 
 	private readonly List<ContactItem> Contacts =
 	[
-		new("Email", "jtb1897@gmail.com", "mailto:jtb1897@gmail.com"),
-		new("Phone", "09993018761", "tel:09993018761"),
-		new("Location", "Angeles City, Pampanga", "#")
+		new("Email", "bermudezjerosamie18@gmail.com", "mailto:bermudezjerosamie18@gmail.com"),
+		new("Phone", "09993018761", "tel:09993018761")
 	];
 }
